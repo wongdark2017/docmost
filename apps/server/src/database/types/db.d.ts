@@ -360,6 +360,24 @@ export interface Workspaces {
   updatedAt: Generated<Timestamp>;
 }
 
+export interface Tags {
+  createdAt: Generated<Timestamp>;
+  creatorId: string | null;
+  deletedAt: Timestamp | null;
+  id: Generated<string>;
+  name: string;
+  color: string | null;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
+}
+
+export interface PageTags {
+  createdAt: Generated<Timestamp>;
+  id: Generated<string>;
+  pageId: string;
+  tagId: string;
+}
+
 export interface DB {
   apiKeys: ApiKeys;
   attachments: Attachments;
@@ -373,9 +391,11 @@ export interface DB {
   groupUsers: GroupUsers;
   pageHistory: PageHistory;
   pages: Pages;
+  pageTags: PageTags;
   shares: Shares;
   spaceMembers: SpaceMembers;
   spaces: Spaces;
+  tags: Tags;
   userMfa: UserMfa;
   users: Users;
   userTokens: UserTokens;

@@ -55,6 +55,7 @@ export class PageController {
       includeCreator: true,
       includeLastUpdatedBy: true,
       includeContributors: true,
+      includeTags: true,
     });
 
     if (!page) {

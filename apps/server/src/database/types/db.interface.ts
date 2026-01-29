@@ -11,9 +11,11 @@ import {
   GroupUsers,
   PageHistory,
   Pages,
+  PageTags,
   Shares,
   SpaceMembers,
   Spaces,
+  Tags,
   UserMfa,
   Users,
   UserTokens,
@@ -35,9 +37,11 @@ export interface DbInterface {
   pageEmbeddings: PageEmbeddings;
   pageHistory: PageHistory;
   pages: Pages;
+  pageTags: PageTags;
   shares: Shares;
   spaceMembers: SpaceMembers;
   spaces: Spaces;
+  tags: Tags;
   userMfa: UserMfa;
   users: Users;
   userTokens: UserTokens;

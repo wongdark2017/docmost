@@ -55,6 +55,7 @@ export class PageRepo {
       includeLastUpdatedBy?: boolean;
       includeContributors?: boolean;
       includeHasChildren?: boolean;
+      includeTags?: boolean;
       withLock?: boolean;
       trx?: KyselyTransaction;
     },
@@ -85,6 +86,10 @@ export class PageRepo {
 
     if (opts?.includeSpace) {
       query = query.select((eb) => this.withSpace(eb));
+    }
+
+    if (opts?.includeTags) {
+      query = query.select((eb) => this.withTags(eb));
     }
 
     if (opts?.withLock && opts?.trx) {
@@ -403,6 +408,18 @@ export class PageRepo {
       .where('child.deletedAt', 'is', null)
       .limit(1)
       .as('hasChildren');
+  }
+
+  withTags(eb: ExpressionBuilder<DB, 'pages'>) {
+    return jsonArrayFrom(
+      eb
+        .selectFrom('tags')
+        .innerJoin('pageTags', 'pageTags.tagId', 'tags.id')
+        .select(['tags.id', 'tags.name', 'tags.color'])
+        .whereRef('pageTags.pageId', '=', 'pages.id')
+        .where('tags.deletedAt', 'is', null)
+        .orderBy('tags.name', 'asc'),
+    ).as('tags');
   }
 
   async getPageAndDescendants(

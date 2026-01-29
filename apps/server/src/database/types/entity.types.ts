@@ -20,6 +20,8 @@ import {
   FileTasks,
   UserMfa as _UserMFA,
   ApiKeys,
+  Tags,
+  PageTags,
 } from './db';
 import { PageEmbeddings } from '@docmost/db/types/embeddings.types';
 
@@ -131,3 +133,13 @@ export type UpdatableApiKey = Updateable<Omit<ApiKeys, 'id'>>;
 export type PageEmbedding = Selectable<PageEmbeddings>;
 export type InsertablePageEmbedding = Insertable<PageEmbeddings>;
 export type UpdatablePageEmbedding = Updateable<Omit<PageEmbeddings, 'id'>>;
+
+// Tag
+export type Tag = Selectable<Tags>;
+export type InsertableTag = Insertable<Tags>;
+export type UpdatableTag = Updateable<Omit<Tags, 'id'>>;
+
+// PageTag
+export type PageTag = Selectable<PageTags>;
+export type InsertablePageTag = Insertable<PageTags>;
+export type UpdatablePageTag = Updateable<Omit<PageTags, 'id'>>;
